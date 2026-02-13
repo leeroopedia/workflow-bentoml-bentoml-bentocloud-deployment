@@ -1,0 +1,54 @@
+# BentoCloud Deployment Configuration
+#
+# This is an example configuration file for deploying a service.
+# Customize the values below for your use case.
+#
+# Usage:
+#   python scripts/deploy.py --config config/deployment.yaml
+#   bentoml deploy -f config/deployment.yaml
+
+# Deployment name (auto-generated if omitted)
+name: my-service
+
+# Autoscaling configuration
+scaling_min: 1         # Minimum replicas (set to 0 for scale-to-zero)
+scaling_max: 3         # Maximum replicas
+
+# Hardware instance type
+# Common options: cpu.1, cpu.2, cpu.4, gpu.t4.1, gpu.l4.1, gpu.a100.1
+instance_type: cpu.1
+
+# Access control
+# access_authorization: true   # Require API token for endpoint access
+
+# Environment variables
+# envs:
+#   - name: MODEL_NAME
+#     value: "my-model"
+#   - name: LOG_LEVEL
+#     value: "INFO"
+
+# Secrets (must be pre-created in BentoCloud console)
+# secrets:
+#   - my-api-key-secret
+#   - my-db-credentials
+
+# Labels for organization and filtering
+# labels:
+#   - key: team
+#     value: ml-platform
+#   - key: environment
+#     value: staging
+
+# Per-service configuration (for distributed / multi-model deployments)
+# services:
+#   MyGatewayService:
+#     instance_type: cpu.2
+#     scaling:
+#       min_replicas: 1
+#       max_replicas: 5
+#   MyModelService:
+#     instance_type: gpu.l4.1
+#     scaling:
+#       min_replicas: 1
+#       max_replicas: 2
